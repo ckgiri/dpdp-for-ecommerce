@@ -1,0 +1,10 @@
+{
+  "name": "dpdp-for-ecommerce",
+  "version": "0.1.0",
+  "private": true,
+  "description": "How India's DPDP Act applies to online stores, with templates and a tested example",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}
