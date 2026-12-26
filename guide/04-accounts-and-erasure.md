@@ -28,6 +28,24 @@ The invoice date assumes the order falls in the 2027-28 tax year, with the annua
 
 If a support agent can still find Meera by searching her number, she is not hidden. Check search, exports, the marketing sync, dashboards and the mobile admin app.
 
+## Her name on product reviews
+
+Meera also reviewed the kurta, and the product page shows her name. Show "Deleted user" there from today. The review itself can stay, unless its text names her.
+
+Then check where the name is stored. Many stores copy it into the reviews table. If you delete her account row first, the database may only empty the customer ID on her reviews. Her name stays, and you can no longer find those rows by her ID. A cleanup that runs later matches 0 rows and reports no error.
+
+So on the erase date, clean the copies first and delete the account last, in one transaction:
+
+```sql
+BEGIN;
+SELECT 1 FROM users WHERE id = 'meera' FOR UPDATE;  -- stops a new review from being saved in between
+UPDATE reviews SET author_name = 'Deleted user' WHERE user_id = 'meera';
+DELETE FROM users WHERE id = 'meera';
+COMMIT;
+```
+
+Support tickets, gift messages and newsletter lists often hold copies too. The [developer guide](https://github.com/ckgiri/dpdp-developer-guide/blob/main/guide/05-retention-and-erasure.md#copies-in-your-other-tables) has queries that help you find them.
+
 ## Tell her
 
 Most complaints start with silence, or with "your account has been deleted" followed by a message a month later. Tell her what stopped, what you kept, why, and the date it goes. Here is a [reply you can adapt](../templates/erasure-reply.md).
