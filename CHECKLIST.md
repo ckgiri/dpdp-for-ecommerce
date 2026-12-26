@@ -29,6 +29,7 @@ Main duties apply from 13 May 2027. Ticking every box does not prove compliance,
 - [ ] Customers can see, correct and request erasure of their data
 - [ ] Retention date set for every row in the data map
 - [ ] Invoice data kept separately for tax
+- [ ] Names on product reviews hidden on request, and erased before the account row
 - [ ] Grievance reply time published, 90 days or less
 - [ ] [Notice](templates/existing-customer-notice.md) sent to existing customers
 
